@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-slate-50 text-slate-800 antialiased;
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    button,
+    a,
+    input,
+    select,
+    textarea {
+        @apply transition duration-200 ease-out;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+        @apply outline-none ring-2 ring-emerald-500 ring-offset-2;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .ui-card {
+        @apply rounded-2xl border border-slate-200/70 bg-white shadow-sm transition duration-300 ease-out;
+    }
+
+    .ui-card:hover {
+        @apply shadow-md;
+    }
+
+    .ui-input {
+        @apply w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 focus:outline-none;
+    }
+
+    .ui-button-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-emerald-600/20 hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .ui-button-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 active:bg-emerald-100;
+    }
+
+    .animate-page-enter {
+        animation: page-enter 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    border-color: #e2e8f0;
+    border-radius: 0.75rem;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+    border-color: #10b981;
+    outline: none;
+    box-shadow: 0 0 0 4px rgb(16 185 129 / 12%);
+}
