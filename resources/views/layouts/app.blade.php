@@ -12,7 +12,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 
-<body x-data="{ sidebarOpen: false }" @keydown.escape.window="sidebarOpen = false">
+<body x-data="{ sidebarOpen: false, desktopSidebarOpen: true }" @keydown.escape.window="sidebarOpen = false">
     @php
         $pageTitle = match (true) {
             request()->routeIs('dashboard') => 'Dashboard',
@@ -56,20 +56,39 @@
     @endif
 
     <div class="min-h-screen lg:flex">
-        <aside class="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-slate-800 bg-slate-950 text-white lg:flex">
-            <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-7 py-7">
-                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-950/30">
-                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="5" width="18" height="14" rx="3" />
-                        <path d="M3 10h18m-5 4h2" />
+        <aside
+            x-show="desktopSidebarOpen"
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="-translate-x-full"
+            x-transition:enter-end="translate-x-0"
+            x-transition:leave="transition ease-in duration-200"
+            x-transition:leave-start="translate-x-0"
+            x-transition:leave-end="-translate-x-full"
+            class="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-slate-800 bg-slate-950 text-white lg:flex">
+            <div class="flex items-center justify-between gap-3 px-6 py-7">
+                <a href="{{ route('dashboard') }}" class="flex min-w-0 items-center gap-3">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-950/30">
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="14" rx="3" />
+                            <path d="M3 10h18m-5 4h2" />
+                        </svg>
+                    </span>
+                    <span class="min-w-0">
+                        <span class="block truncate text-lg font-bold tracking-tight">Dompet<span class="text-emerald-400">Ku</span></span>
+                        <span class="block truncate text-[11px] font-medium tracking-wide text-slate-500">KEUANGAN LEBIH TERATUR</span>
+                    </span>
+                </a>
+                <button type="button" @click="desktopSidebarOpen = false"
+                    class="shrink-0 rounded-xl p-2 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+                    aria-label="Tutup menu"
+                    title="Tutup menu">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18" />
                     </svg>
-                </span>
-                <span>
-                    <span class="block text-lg font-bold tracking-tight">Dompet<span class="text-emerald-400">Ku</span></span>
-                    <span class="block text-[11px] font-medium tracking-wide text-slate-500">KEUANGAN LEBIH TERATUR</span>
-                </span>
-            </a>
+                </button>
+            </div>
 
             <div class="px-5 pt-5">
                 <p class="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Menu utama</p>
@@ -158,13 +177,17 @@
             </aside>
         </div>
 
-        <div class="min-w-0 flex-1 lg:pl-72">
+        <div class="min-w-0 flex-1 transition-[padding] duration-300 ease-out lg:pl-72"
+            :class="{ 'lg:pl-72': desktopSidebarOpen, 'lg:pl-0': !desktopSidebarOpen }">
             <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
                 <div class="flex h-[4.5rem] items-center justify-between gap-4 px-4 sm:px-7 lg:px-9">
                     <div class="flex min-w-0 items-center gap-3">
-                        <button type="button" @click="sidebarOpen = true"
+                        <button type="button"
+                            @click="window.innerWidth >= 1024 ? desktopSidebarOpen = true : sidebarOpen = true"
+                            :class="{ 'lg:hidden': desktopSidebarOpen, 'lg:inline-flex': !desktopSidebarOpen }"
                             class="rounded-xl border border-slate-200 bg-white p-2.5 text-slate-600 shadow-sm hover:border-emerald-200 hover:text-emerald-700 lg:hidden"
-                            aria-label="Buka menu navigasi">
+                            aria-label="Buka menu navigasi"
+                            title="Buka menu navigasi">
                             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
                                 <path d="M4 6h16M4 12h16M4 18h16" />
