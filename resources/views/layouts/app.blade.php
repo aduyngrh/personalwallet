@@ -64,9 +64,9 @@
             x-transition:leave="transition ease-in duration-200"
             x-transition:leave-start="translate-x-0"
             x-transition:leave-end="-translate-x-full"
-            class="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-slate-800 bg-slate-950 text-white lg:flex">
-            <div class="flex items-center justify-between gap-3 px-6 py-7">
-                <a href="{{ route('dashboard') }}" class="flex min-w-0 items-center gap-3">
+            class="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col overflow-y-auto overflow-x-hidden overscroll-contain border-r border-slate-800 bg-slate-950 text-white lg:flex">
+            <div class="sticky top-0 z-10 flex shrink-0 items-center justify-between gap-3 border-b border-white/5 bg-slate-950/95 px-6 py-6 backdrop-blur-sm">
+                <a href="{{ route('dashboard') }}" class="flex min-w-0 flex-1 items-center gap-3">
                     <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-950/30">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -90,12 +90,12 @@
                 </button>
             </div>
 
-            <div class="px-5 pt-5">
+            <div class="shrink-0 px-5 pt-5">
                 <p class="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Menu utama</p>
                 <x-sidebar-nav />
             </div>
 
-            <div class="mt-auto p-5">
+            <div class="mt-auto shrink-0 p-5">
                 <div class="mb-4 rounded-2xl border border-white/5 bg-white/[0.03] p-4">
                     <div class="flex items-center gap-3">
                         <span class="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-400/15 text-sm font-bold text-emerald-300">
@@ -140,20 +140,20 @@
                 x-transition:leave="transition ease-in duration-200"
                 x-transition:leave-start="translate-x-0"
                 x-transition:leave-end="-translate-x-full"
-                class="absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col bg-slate-950 text-white shadow-2xl">
-                <div class="flex items-center justify-between border-b border-white/5 px-5 py-5">
-                    <a href="{{ route('dashboard') }}" class="flex items-center gap-3" @click="sidebarOpen = false">
-                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400 text-slate-950">
+                class="absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col overflow-y-auto overflow-x-hidden overscroll-contain bg-slate-950 text-white shadow-2xl">
+                <div class="sticky top-0 z-10 flex shrink-0 items-center justify-between gap-3 border-b border-white/5 bg-slate-950/95 px-5 py-5 backdrop-blur-sm">
+                    <a href="{{ route('dashboard') }}" class="flex min-w-0 flex-1 items-center gap-3" @click="sidebarOpen = false">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400 text-slate-950">
                             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect x="3" y="5" width="18" height="14" rx="3" />
                                 <path d="M3 10h18m-5 4h2" />
                             </svg>
                         </span>
-                        <span class="text-lg font-bold">Dompet<span class="text-emerald-400">Ku</span></span>
+                        <span class="truncate text-lg font-bold">Dompet<span class="text-emerald-400">Ku</span></span>
                     </a>
                     <button type="button" @click="sidebarOpen = false"
-                        class="rounded-xl p-2 text-slate-400 hover:bg-white/10 hover:text-white"
+                        class="shrink-0 rounded-xl p-2 text-slate-400 hover:bg-white/10 hover:text-white"
                         aria-label="Tutup menu">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" aria-hidden="true">
@@ -161,11 +161,11 @@
                         </svg>
                     </button>
                 </div>
-                <div class="px-5 pt-5">
+                <div class="shrink-0 px-5 pt-5">
                     <p class="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Menu utama</p>
                     <x-sidebar-nav :close-on-click="true" />
                 </div>
-                <div class="mt-auto p-5">
+                <div class="mt-auto shrink-0 p-5">
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit"
