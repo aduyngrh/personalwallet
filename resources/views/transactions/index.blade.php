@@ -122,57 +122,120 @@
         </section>
 
         <div x-cloak x-show="showModal" x-transition.opacity @keydown.escape.window="showModal = false"
-            class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" role="dialog"
-            aria-modal="true" aria-labelledby="add-transaction-title">
+            class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-2 backdrop-blur-sm sm:p-6"
+            role="dialog" aria-modal="true" aria-labelledby="add-transaction-title">
             <div x-show="showModal" x-transition @click.outside="showModal = false"
-                class="ui-card max-h-[90vh] w-full max-w-lg overflow-y-auto p-6 shadow-2xl sm:p-7">
-                <div class="flex items-start justify-between gap-4 border-b border-gray-100 pb-4">
-                    <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Catat keuangan</p>
-                        <h3 id="add-transaction-title" class="mt-1 text-xl font-bold text-gray-800">Tambah transaksi baru</h3>
-                        <p class="mt-1 text-xs text-gray-400">Saldo dompet akan disesuaikan otomatis.</p>
+                class="flex max-h-[calc(100dvh-1rem)] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-white/70 bg-white shadow-2xl shadow-slate-950/25">
+                <header class="relative shrink-0 overflow-hidden bg-gradient-to-br from-emerald-700 via-emerald-600 to-teal-500 px-4 py-4 text-white sm:px-8 sm:py-6">
+                    <div class="absolute -right-8 -top-12 h-40 w-40 rounded-full bg-white/10" aria-hidden="true"></div>
+                    <div class="absolute -bottom-16 right-20 h-32 w-32 rounded-full bg-white/10" aria-hidden="true"></div>
+                    <div class="relative flex items-start justify-between gap-4">
+                        <div class="flex min-w-0 items-center gap-3 sm:gap-4">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20 sm:h-12 sm:w-12 sm:rounded-2xl">
+                                <svg class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="5" width="18" height="14" rx="3" />
+                                    <path d="M3 10h18m-5 4h2" />
+                                </svg>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-100 sm:text-xs sm:tracking-[0.16em]">Pencatatan keuangan</p>
+                                <h3 id="add-transaction-title" class="mt-0.5 truncate text-lg font-bold tracking-tight sm:text-2xl">Tambah transaksi</h3>
+                                <p class="mt-0.5 text-xs text-emerald-50/90 sm:mt-1 sm:text-sm">Catat pemasukan atau pengeluaranmu.</p>
+                            </div>
+                        </div>
+                        <button type="button" @click="showModal = false"
+                            class="shrink-0 rounded-xl p-2 text-white/90 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/70"
+                            aria-label="Tutup modal">
+                            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                                <path d="m18 6-12 12M6 6l12 12" />
+                            </svg>
+                        </button>
                     </div>
-                    <button type="button" @click="showModal = false" class="rounded-xl p-2 text-2xl leading-none text-gray-400 hover:bg-gray-100 hover:text-gray-700" aria-label="Tutup modal">&times;</button>
-                </div>
+                </header>
 
-                <form action="{{ route('transactions.store') }}" method="POST" class="mt-5 space-y-4">
+                <form action="{{ route('transactions.store') }}" method="POST" class="flex min-h-0 flex-1 flex-col">
                     @csrf
-                    <div>
-                        <label for="transaction-type" class="block text-xs font-semibold text-gray-600">Jenis transaksi</label>
-                        <select id="transaction-type" name="type" x-model="transactionType" @change="categoryId = ''" required class="ui-input mt-1">
-                            <option value="expense">Pengeluaran</option>
-                            <option value="income">Pemasukan</option>
-                        </select>
+                    <div class="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-8 sm:py-6">
+                        @if ($errors->any())
+                            <div class="mb-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700" role="alert">
+                                {{ $errors->first() }}
+                            </div>
+                        @endif
+
+                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-8">
+                            <div class="space-y-5">
+                                <fieldset>
+                                    <legend class="mb-2 block text-sm font-semibold text-slate-700">Jenis transaksi</legend>
+                                    <input type="hidden" name="type" x-model="transactionType">
+                                    <div class="grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1.5">
+                                        <button type="button" @click="transactionType = 'expense'; categoryId = ''"
+                                            :aria-pressed="transactionType === 'expense'"
+                                            :class="transactionType === 'expense' ? 'bg-white text-rose-600 shadow-sm ring-1 ring-slate-200/70' : 'text-slate-500 hover:text-slate-700'"
+                                            class="flex items-center justify-center gap-2 rounded-xl px-2 py-3 text-sm font-semibold transition sm:px-3">
+                                            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-50 text-rose-600">−</span>
+                                            Pengeluaran
+                                        </button>
+                                        <button type="button" @click="transactionType = 'income'; categoryId = ''"
+                                            :aria-pressed="transactionType === 'income'"
+                                            :class="transactionType === 'income' ? 'bg-white text-emerald-700 shadow-sm ring-1 ring-slate-200/70' : 'text-slate-500 hover:text-slate-700'"
+                                            class="flex items-center justify-center gap-2 rounded-xl px-2 py-3 text-sm font-semibold transition sm:px-3">
+                                            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">+</span>
+                                            Pemasukan
+                                        </button>
+                                    </div>
+                                </fieldset>
+
+                                <div class="rounded-2xl border border-emerald-100 bg-emerald-50/60 p-4 sm:p-5">
+                                    <label for="transaction-amount" class="block text-sm font-semibold text-slate-700">Nominal transaksi</label>
+                                    <div class="mt-2 flex items-center gap-3 rounded-xl border border-emerald-100 bg-white px-4 focus-within:border-emerald-400 focus-within:ring-4 focus-within:ring-emerald-500/10">
+                                        <span class="text-base font-bold text-emerald-700">Rp</span>
+                                        <input id="transaction-amount" type="number" name="amount" min="1" step="0.01"
+                                            value="{{ old('amount') }}" placeholder="0" required
+                                            class="w-full border-0 bg-transparent py-3 text-2xl font-bold tracking-tight text-slate-800 placeholder:text-slate-300 focus:outline-none focus:ring-0">
+                                    </div>
+                                    <p class="mt-2 text-xs text-slate-500">Masukkan nominal dalam Rupiah.</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-5">
+                                <div>
+                                    <label for="transaction-wallet" class="mb-1.5 block text-sm font-semibold text-slate-700">Dompet / rekening</label>
+                                    <select id="transaction-wallet" name="wallet_id" required class="ui-input">
+                                        @foreach ($wallets as $wallet)
+                                            <option value="{{ $wallet->id }}" @selected(old('wallet_id') == $wallet->id)>
+                                                {{ $wallet->name }} · Rp {{ number_format($wallet->balance, 0, ',', '.') }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="transaction-category" class="mb-1.5 block text-sm font-semibold text-slate-700">Kategori</label>
+                                    <select id="transaction-category" name="category_id" x-model="categoryId" required class="ui-input">
+                                        <option value="">Pilih kategori</option>
+                                        @foreach ($categories as $category)
+                                            <option value="{{ $category->id }}" x-bind:disabled="transactionType !== '{{ $category->type }}'">
+                                                {{ $category->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="transaction-description" class="mb-1.5 block text-sm font-semibold text-slate-700">
+                                        Keterangan <span class="font-normal text-slate-400">(opsional)</span>
+                                    </label>
+                                    <input id="transaction-description" type="text" name="description" value="{{ old('description') }}"
+                                        maxlength="1000" placeholder="Contoh: Makan siang" class="ui-input">
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div>
-                        <label for="transaction-amount" class="block text-xs font-semibold text-gray-600">Nominal (Rp)</label>
-                        <input id="transaction-amount" type="number" name="amount" min="1" step="0.01" value="{{ old('amount') }}" placeholder="50.000" required class="ui-input mt-1">
-                    </div>
-                    <div>
-                        <label for="transaction-wallet" class="block text-xs font-semibold text-gray-600">Dompet / rekening</label>
-                        <select id="transaction-wallet" name="wallet_id" required class="ui-input mt-1">
-                            @foreach ($wallets as $wallet)
-                                <option value="{{ $wallet->id }}" @selected(old('wallet_id') == $wallet->id)>{{ $wallet->name }} · Rp {{ number_format($wallet->balance, 0, ',', '.') }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div>
-                        <label for="transaction-category" class="block text-xs font-semibold text-gray-600">Kategori</label>
-                        <select id="transaction-category" name="category_id" x-model="categoryId" required class="ui-input mt-1">
-                            <option value="">Pilih kategori</option>
-                            @foreach ($categories as $category)
-                                <option value="{{ $category->id }}" x-bind:disabled="transactionType !== '{{ $category->type }}'">{{ $category->name }} ({{ $category->type === 'income' ? 'Pemasukan' : 'Pengeluaran' }})</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div>
-                        <label for="transaction-description" class="block text-xs font-semibold text-gray-600">Keterangan <span class="font-normal text-gray-400">(opsional)</span></label>
-                        <input id="transaction-description" type="text" name="description" value="{{ old('description') }}" maxlength="1000" placeholder="Contoh: Makan siang" class="ui-input mt-1">
-                    </div>
-                    <div class="flex gap-3 border-t border-gray-100 pt-5">
-                        <button type="button" @click="showModal = false" class="ui-button-secondary flex-1">Batal</button>
-                        <button type="submit" class="ui-button-primary flex-1">Simpan transaksi</button>
-                    </div>
+
+                    <footer class="flex shrink-0 flex-col-reverse gap-3 border-t border-slate-100 bg-white px-4 py-4 sm:flex-row sm:justify-end sm:px-8">
+                        <button type="button" @click="showModal = false" class="ui-button-secondary sm:min-w-32">Batal</button>
+                        <button type="submit" class="ui-button-primary sm:min-w-44">Simpan transaksi</button>
+                    </footer>
                 </form>
             </div>
         </div>
