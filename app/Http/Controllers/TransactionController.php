@@ -45,10 +45,10 @@ class TransactionController extends Controller
         return view('transactions.index', compact('transactions', 'wallets', 'categories', 'filters'));
     }
 
-    public function edit(int $id): View
+    public function edit(Transaction $transaction): View
     {
+        $this->authorize('update', $transaction);
         $user = Auth::user();
-        $transaction = Transaction::where('user_id', $user->id)->findOrFail($id);
         $wallets = Wallet::where('user_id', $user->id)->orderBy('name')->get();
         $categories = Category::where('user_id', $user->id)->orderBy('name')->get();
 
@@ -91,8 +91,9 @@ class TransactionController extends Controller
         return redirect()->back()->with('success', 'Transaksi berhasil ditambahkan.');
     }
 
-    public function update(Request $request, int $id): RedirectResponse
+    public function update(Request $request, Transaction $transaction): RedirectResponse
     {
+        $this->authorize('update', $transaction);
         $user = Auth::user();
         $validated = $request->validate([
             'type' => ['required', Rule::in(['income', 'expense'])],
@@ -108,10 +109,10 @@ class TransactionController extends Controller
             'transaction_date' => ['required', 'date'],
         ]);
 
-        DB::transaction(function () use ($validated, $user, $id): void {
-            $transaction = Transaction::where('user_id', $user->id)
+        DB::transaction(function () use ($validated, $user, $transaction): void {
+            $transaction = Transaction::whereKey($transaction->getKey())
                 ->lockForUpdate()
-                ->findOrFail($id);
+                ->firstOrFail();
 
             $wallets = Wallet::where('user_id', $user->id)
                 ->whereIn('id', [$transaction->wallet_id, $validated['wallet_id']])
@@ -146,14 +147,15 @@ class TransactionController extends Controller
         return redirect()->route('transactions.index')->with('success', 'Transaksi berhasil diperbarui.');
     }
 
-    public function destroy(int $id): RedirectResponse
+    public function destroy(Transaction $transaction): RedirectResponse
     {
+        $this->authorize('delete', $transaction);
         $user = Auth::user();
 
-        DB::transaction(function () use ($user, $id): void {
-            $transaction = Transaction::where('user_id', $user->id)
+        DB::transaction(function () use ($user, $transaction): void {
+            $transaction = Transaction::whereKey($transaction->getKey())
                 ->lockForUpdate()
-                ->findOrFail($id);
+                ->firstOrFail();
             $wallet = Wallet::where('user_id', $user->id)
                 ->lockForUpdate()
                 ->findOrFail($transaction->wallet_id);
