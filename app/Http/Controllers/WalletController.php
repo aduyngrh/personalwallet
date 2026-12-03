@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Wallet;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Http\RedirectResponse;
 
 class WalletController extends Controller
 {
@@ -33,13 +33,13 @@ class WalletController extends Controller
         return redirect()->route('wallets.index')->with('success', 'Dompet baru berhasil ditambahkan!');
     }
 
-    public function updateBalance(Request $request, int $id): RedirectResponse
+    public function updateBalance(Request $request, Wallet $wallet): RedirectResponse
     {
+        $this->authorize('update', $wallet);
         $validated = $request->validate([
             'balance' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:9999999999999.99'],
         ]);
 
-        $wallet = Wallet::where('user_id', Auth::id())->findOrFail($id);
         $wallet->balance = $validated['balance'];
         $wallet->save();
 
