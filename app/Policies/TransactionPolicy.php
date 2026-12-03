@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Models\Transaction;
 use App\Models\User;
+use Illuminate\Auth\Access\Response;
 
 class TransactionPolicy
 {
@@ -18,9 +19,11 @@ class TransactionPolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, Transaction $transaction): bool
+    public function view(User $user, Transaction $transaction): Response
     {
-        return $user->is($transaction->user);
+        return $user->is($transaction->user)
+            ? Response::allow()
+            : Response::denyAsNotFound();
     }
 
     /**
@@ -34,17 +37,21 @@ class TransactionPolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, Transaction $transaction): bool
+    public function update(User $user, Transaction $transaction): Response
     {
-        return $user->is($transaction->user);
+        return $user->is($transaction->user)
+            ? Response::allow()
+            : Response::denyAsNotFound();
     }
 
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, Transaction $transaction): bool
+    public function delete(User $user, Transaction $transaction): Response
     {
-        return $user->is($transaction->user);
+        return $user->is($transaction->user)
+            ? Response::allow()
+            : Response::denyAsNotFound();
     }
 
     /**
