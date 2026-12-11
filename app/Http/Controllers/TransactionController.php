@@ -39,7 +39,7 @@ class TransactionController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        $wallets = Wallet::where('user_id', $user->id)->orderBy('name')->get(['id', 'name']);
+        $wallets = Wallet::where('user_id', $user->id)->orderBy('name')->get(['id', 'name', 'balance']);
         $categories = Category::where('user_id', $user->id)->orderBy('name')->get(['id', 'name', 'type']);
 
         return view('transactions.index', compact('transactions', 'wallets', 'categories', 'filters'));
