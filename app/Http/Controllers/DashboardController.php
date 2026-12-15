@@ -21,7 +21,7 @@ class DashboardController extends Controller
         $filter = $request->get('filter', 'monthly');
 
         // Buat query transaksi dasar untuk user yang login
-        $query = Transaction::where('user_id', $userId)->with(['wallet', 'category']);
+        $query = Transaction::where('user_id', $userId);
 
         // Terapkan filter tanggal berdasarkan pilihan
         if ($filter == 'daily') {
@@ -33,14 +33,21 @@ class DashboardController extends Controller
                 ->whereYear('transaction_date', now()->year);
         }
 
-        $transactions = $query->latest('transaction_date')->get();
+        $totals = (clone $query)
+            ->select('type')
+            ->selectRaw('SUM(amount) as total')
+            ->groupBy('type')
+            ->pluck('total', 'type');
 
-        // Hitung total saldo keseluruhan dompet
+        $transactions = $query->with(['wallet', 'category'])
+            ->latest('transaction_date')
+            ->latest('id')
+            ->limit(5)
+            ->get();
+
         $totalBalance = $wallets->sum('balance');
-
-        // Hitung pemasukan & pengeluaran sesuai filter yang aktif
-        $totalIncome = $transactions->where('type', 'income')->sum('amount');
-        $totalExpense = $transactions->where('type', 'expense')->sum('amount');
+        $totalIncome = $totals->get('income', 0);
+        $totalExpense = $totals->get('expense', 0);
 
         return view('dashboard', compact(
             'wallets',

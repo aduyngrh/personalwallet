@@ -103,8 +103,8 @@
         <div class="ui-card overflow-hidden">
             <div class="p-5 border-b border-gray-100 flex justify-between items-center">
                 <div>
-                    <h3 class="font-bold text-gray-800 text-base">Riwayat Transaksi</h3>
-                    <p class="text-xs text-gray-400">Daftar transaksi berdasarkan filter periode yang dipilih</p>
+                    <h3 class="font-bold text-gray-800 text-base">Transaksi Terbaru</h3>
+                    <p class="text-xs text-gray-500">Maksimal 5 transaksi pada periode yang dipilih.</p>
                 </div>
                 <a href="{{ route('transactions.index') }}"
                     class="text-sm font-semibold text-emerald-600 hover:text-emerald-700">Lihat semua</a>

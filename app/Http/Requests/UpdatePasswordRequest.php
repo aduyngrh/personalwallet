@@ -24,7 +24,20 @@ class UpdatePasswordRequest extends FormRequest
     {
         return [
             'current_password' => ['required', 'current_password'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'password' => ['required', 'string', 'min:8'],
+            'password_confirmation' => ['required', 'same:password'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'current_password.required' => 'Masukkan password saat ini.',
+            'current_password.current_password' => 'Password saat ini salah.',
+            'password.required' => 'Masukkan password baru.',
+            'password.min' => 'Password baru harus minimal 8 karakter.',
+            'password_confirmation.required' => 'Masukkan konfirmasi password baru.',
+            'password_confirmation.same' => 'Konfirmasi tidak cocok dengan password baru.',
         ];
     }
 }
