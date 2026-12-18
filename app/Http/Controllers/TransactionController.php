@@ -69,6 +69,7 @@ class TransactionController extends Controller
                     ->where('type', $request->input('type')),
             ],
             'description' => ['nullable', 'string', 'max:1000'],
+            'transaction_date' => ['required', 'date_format:Y-m-d'],
         ]);
 
         DB::transaction(function () use ($validated, $user): void {
@@ -79,7 +80,6 @@ class TransactionController extends Controller
             Transaction::create([
                 ...$validated,
                 'user_id' => $user->id,
-                'transaction_date' => today(),
             ]);
 
             $wallet->balance += $validated['type'] === 'income'

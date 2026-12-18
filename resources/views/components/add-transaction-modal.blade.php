@@ -100,6 +100,11 @@
                                 </select>
                             </div>
                             <div>
+                                <label for="transaction-date" class="mb-1.5 block text-sm font-semibold text-slate-700">Tanggal transaksi</label>
+                                <input id="transaction-date" type="date" name="transaction_date"
+                                    value="{{ old('transaction_date', today()->toDateString()) }}" required class="ui-input">
+                            </div>
+                            <div>
                                 <label for="transaction-description" class="mb-1.5 block text-sm font-semibold text-slate-700">
                                     Keterangan <span class="font-normal text-slate-400">(opsional)</span>
                                 </label>
